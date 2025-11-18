@@ -1,0 +1,7 @@
+plugins{
+    id 'java-core'
+}
+
+dependencies {
+    api project(':domain')
+}

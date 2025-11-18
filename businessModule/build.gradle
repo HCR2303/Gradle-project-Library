@@ -1,0 +1,23 @@
+plugins{
+    id 'java-core'
+}
+
+repositories {
+    mavenCentral() // Esta es la "tienda" más grande y común
+}
+
+dependencies {
+    api project(':domain')
+    implementation project(':data-module')
+
+    //Dependencias para realizar los Test (en la nueva versión de Junit
+    // mudularizada se deben colocar las tres implementaciones por separado)
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.0'
+}
+
+test {
+    //Indicación para correr los Tests
+    useJUnitPlatform()
+}

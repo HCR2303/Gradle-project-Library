@@ -1,0 +1,6 @@
+plugins{
+    id 'java-core'
+    id 'application'
+    id 'com.github.johnrengelman.shadow'
+}
+

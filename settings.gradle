@@ -1,0 +1,17 @@
+pluginManagement{
+    repositories {
+        gradlePluginPortal()
+    }
+
+    //incluir carpeta para plugins personalizados
+    includeBuild('gradle/plugins')
+}
+
+//Se asigna nombre de proyecto
+rootProject.name='LibraryProjectEBAC'
+
+//Se agragan las incluciones del proyecto (Capas->Clases->Métodos)
+include('application')
+include('data-module')
+include('domain')
+include('businessModule')

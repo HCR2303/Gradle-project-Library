@@ -1,0 +1,14 @@
+plugins{
+    id 'application-plugin'
+}
+
+application {
+    mainClass.set('com.paquete.Application')
+}
+run {
+    standardInput = System.in
+}
+
+dependencies {
+    api project(':businessModule')
+}
