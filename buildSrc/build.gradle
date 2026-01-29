@@ -1,0 +1,20 @@
+plugins {
+    id 'groovy-gradle-plugin'
+}
+
+repositories {
+    gradlePluginPortal()
+    mavenCentral()
+}
+
+dependencies {
+
+    implementation 'com.github.johnrengelman.shadow:com.github.johnrengelman.shadow.gradle.plugin:8.1.1'
+}
+
+configurations.all {
+    resolutionStrategy {
+        // Se tuvo problemas con la versión y se realizó un versionamiento forzado
+        force 'com.github.johnrengelman.shadow:shadow:8.1.1'
+    }
+}

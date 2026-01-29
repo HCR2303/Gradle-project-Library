@@ -2,9 +2,15 @@ pluginManagement{
     repositories {
         gradlePluginPortal()
     }
-
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == 'com.github.johnrengelman.shadow') {
+                useVersion '8.1.1' // <--- "Aquí mando yo"
+            }
+        }
+    }
     //incluir carpeta para plugins personalizados
-    includeBuild('gradle/plugins')
+//    includeBuild('gradle/plugins')
 }
 
 //Se asigna nombre de proyecto

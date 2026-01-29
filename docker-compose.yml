@@ -1,0 +1,46 @@
+services:
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "8080:8080"
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: modulo60ProjectLibrary
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    healthcheck:
+
+      test: "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s # ¡Vital! Da 30 segundos de gracia al inicio para crear las tablas
+    # -----------------------------
+
+  java-app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: modulo60ProjectLibrary
+      DB_USER: root
+      DB_PASS: root
+    depends_on:
+      db:
+        condition: service_healthy # Esto solo funciona si el bloque 'healthcheck' de arriba existe
+    # --- Modo Interactivo ---
+    stdin_open: true
+    tty: true
+
+volumes:
+  mysql_data:

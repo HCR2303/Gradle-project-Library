@@ -1,55 +1,35 @@
 package com.paquete.domain;
-
+import jakarta.persistence.*;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
-public class Author {
-
-    private static int idAuthor=0;
-
-    private String name;
+@Entity
+@Table(name="autores")
+public class Author extends BaseEntity{
+    @Column(name="apellido")
     private String lastName;
+    @Column(name="biografia")
     private String biography;
+    @OneToMany(mappedBy = "author")
     private List<Book> books;
 
-    public Author(String name, String lastName, String biography, List<Book> books) {
-        idAuthor=idAuthor++;
-        this.name = name;
-        this.lastName = lastName;
-        this.biography = biography;
-        this.books = new ArrayList<>(books);
-    }
+
+    protected Author() {} //Vacío para JPA
 
     public Author(String name, String lastName, String biography) {
-        idAuthor=idAuthor++;
-        this.name = name;
+        super(name);
         this.lastName = lastName;
         this.biography = biography;
         this.books = new ArrayList<>();
     }
     public Author(String name, String lastName) {
-        this.name = name;
+        super(name);
         this.lastName = lastName;
+        this.biography = "Sin datos";
         this.books = new ArrayList<>();
     }
 
-    public int getIdAuthor() {
-        return idAuthor;
-    }
-
-    public void setIdAuthor(int idAuthor) {
-        this.idAuthor = idAuthor;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
 
     public String getLastName() {
         return lastName;
@@ -71,14 +51,8 @@ public class Author {
         return books;
     }
 
-    public void setBooks(List<Book> books) { this.books = books; }
-
-    @Override
-    public String toString() {
-        return "Author{" +
-                "Nombre: " + name + lastName +
-                ", No. publicaciones: " +  books.size()+1 +
-                '}';
+    public void setBooks(List<Book> books) {
+        this.books = books;
     }
 
     @Override
@@ -91,15 +65,23 @@ public class Author {
         }
 
         Author author=(Author) obj;
-        String authorName= (author.name==null) ? null: author.name.toLowerCase().trim();
-        String thisName=(this.name==null)?null:this.name.toLowerCase().trim();
-        boolean names=Objects.equals(authorName,thisName);
+        String authorName= (author.name==null) ? "no": author.name.toLowerCase().trim();
+        String thisName=(this.name==null)?"no":this.name.toLowerCase().trim();
+        boolean names=Objects.equals(authorName.toLowerCase(),thisName.toLowerCase());
 
-        String authorLastName= (author.lastName==null) ? null: author.lastName.toLowerCase().trim();
-        String thisLastName=(this.lastName==null)?null:this.lastName.toLowerCase().trim();
-        boolean lastNames=Objects.equals(authorLastName,thisLastName);
+        String authorLastName= (author.lastName==null) ? "no": author.lastName.toLowerCase().trim();
+        String thisLastName=(this.lastName==null)?"no":this.lastName.toLowerCase().trim();
+        boolean lastNames=Objects.equals(authorLastName.toLowerCase(),thisLastName.toLowerCase());
 
         return Objects.equals(names,lastNames);
+    }
+
+    @Override
+    public String toString() {
+        return "Author{" +
+                "Nombre='" + this.name + '\'' +
+                "Apellido='" + this.lastName + '\'' +
+                '}';
     }
 }
 

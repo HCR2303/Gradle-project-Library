@@ -2,9 +2,7 @@ plugins{
     id 'java-core'
 }
 
-repositories {
-    mavenCentral() // Esta es la "tienda" más grande y común
-}
+
 
 dependencies {
     api project(':domain')

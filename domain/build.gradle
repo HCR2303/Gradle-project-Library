@@ -2,4 +2,7 @@ plugins{
     id 'java-core'
 }
 
-
+dependencies {
+    // Source: https://mvnrepository.com/artifact/jakarta.persistence/jakarta.persistence-api
+    api ("jakarta.persistence:jakarta.persistence-api:3.2.0")
+}

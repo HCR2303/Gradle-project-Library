@@ -1,39 +1,37 @@
 package com.paquete.domain;
 
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
-public class Book {
-
-    private static int idBook=0;
-
-
-    private String title;
+@Entity
+@Table(name="libros")
+public class Book extends BaseEntity {
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "author_id")
     private Author author;
-    private int year;
-    private String isbn;
 
-    public Book(String title, Author author, int year, String isbn) {
-        idBook=idBook++;
-        this.title = title;
+    @Column(name="año")
+    private int year;
+    @Column(name="isbn")
+    private String isbn;
+    @Column(name="stock")
+    private int stock;
+
+
+    @ManyToMany(mappedBy = "borrowedBooks")
+    private List<User> usersWithThisBook;
+
+    public Book() {}
+    public Book( String name, Author author, int year, String isbn, int stock) {
+        super( name);
         this.author = author;
         this.year = year;
         this.isbn = isbn;
-    }
-
-    public int getIdBook() {
-        return idBook;
-    }
-
-    public void setIdBook(int idBook) {
-        this.idBook = idBook;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
+        this.stock = stock;
+        this.usersWithThisBook = new ArrayList<>();
     }
 
     public Author getAuthor() {
@@ -60,12 +58,20 @@ public class Book {
         this.isbn = isbn;
     }
 
-    @Override
-    public String toString() {
-        return "Book{" +
-                "Título: '" + title + '\'' +
-                ", Escrito por: '" + author.getName() +" "+author.getLastName()+ '\'' +
-                '}';
+    public int getStock() {
+        return stock;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
+
+    public List<User> getUsersWithThisBook() {
+        return usersWithThisBook;
+    }
+
+    public void setUsersWithThisBook(List<User> usersWithThisBook) {
+        this.usersWithThisBook = usersWithThisBook;
     }
 
     @Override
@@ -77,9 +83,30 @@ public class Book {
             return false;
         }
         Book book=(Book) obj;
-        String bookName=(book.isbn==null)?null:book.isbn;
-        String thisName=(this.isbn==null)?null:this.isbn;
+        String bookName=(book.isbn==null)?"null":book.isbn;
+        String thisName=(this.isbn==null)?"null":this.isbn;
 
-        return Objects.equals(bookName,thisName);
+        return Objects.equals(bookName.toLowerCase(),thisName.toLowerCase());
+    }
+
+    public void increseStock(){
+        this.stock++;
+    }
+
+    public void decreseStock(){
+        if (this.stock<=0){
+            throw new IllegalStateException("No hay stock disponible");
+        }
+        this.stock--;
+    }
+
+    @Override
+    public String toString() {
+        return "Book{" +
+                "Autor=" + this.author +
+                ", Año=" + this.year +
+                ", ISBN='" + this.isbn + '\'' +
+                ", Existencias=" + this.stock +
+                '}';
     }
 }

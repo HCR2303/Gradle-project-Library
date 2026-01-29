@@ -4,4 +4,9 @@ plugins{
 
 dependencies {
     api project(':domain')
+    // Source: https://mvnrepository.com/artifact/mysql/mysql-connector-java
+    implementation("mysql:mysql-connector-java:8.0.33")
+    // Source: https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-core
+    implementation("org.hibernate.orm:hibernate-core:7.2.1.Final")
+
 }
